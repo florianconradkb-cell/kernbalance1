@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -59,16 +59,56 @@
 <main>
 
   <!-- Section: Home / Hero -->
-  <section id="home" class="hero">
-    <!-- TODO: replace with licensed/own photography -->
-    <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1600&q=80');"></div>
-    <div class="hero-overlay"></div>
-    <div class="hero-content">
-      <h1 data-i18n="hero-h1">Lebendige Böden für eine kraftvolle Zukunft</h1>
-      <p>Kernbalance begleitet Gärtnereien, Hobbygärtner:innen, Gemeinschaftsgärten und Landwirtschaftsbetriebe in der Deutschschweiz auf dem Weg zu gesunden, lebendigen Böden – mit Wissen aus dem Soil Food Web.</p>
-      <a href="#bodennahrungsnetz" class="btn btn-primary hero-cta" data-i18n="hero-cta">Zum Bodennahrungsnetz</a>
+  <section id="home" class="hero hero-interactive">
+    <div class="hero-media">
+      <img src="SFW-Illustration-web.webp" alt="Illustration des Bodennahrungsnetzes: Regenwurm, Nematoden, Arthropoden, Pilze und Bakterien im Boden" class="hero-illustration">
+
+      <button type="button" class="hero-hotspot" style="left:34%; top:34%;" data-organism="wurm" aria-describedby="tooltip-wurm">
+        <span class="hotspot-dot" aria-hidden="true"></span>
+        <span class="sr-only">Würmer</span>
+        <span class="hotspot-tooltip" id="tooltip-wurm">
+          <strong>Würmer</strong>
+          Regenwürmer sind die Baumeister des Bodens. Sie lockern die Erde, schaffen Poren für Luft und Wasser und wandeln organisches Material in nährstoffreichen Wurmhumus um.
+        </span>
+      </button>
+
+      <button type="button" class="hero-hotspot" style="left:24%; top:70%;" data-organism="nematoden" aria-describedby="tooltip-nematoden">
+        <span class="hotspot-dot" aria-hidden="true"></span>
+        <span class="sr-only">Nematoden</span>
+        <span class="hotspot-tooltip" id="tooltip-nematoden">
+          <strong>Nematoden</strong>
+          Diese mikroskopisch kleinen Fadenwürmer sind wahre Multitalente: Manche fressen Bakterien und Pilze, andere Schädlinge – ihr Gleichgewicht verrät viel über die Gesundheit eines Bodens.
+        </span>
+      </button>
+
+      <button type="button" class="hero-hotspot tooltip-below" style="left:62%; top:31%;" data-organism="arthropoden" aria-describedby="tooltip-arthropoden">
+        <span class="hotspot-dot" aria-hidden="true"></span>
+        <span class="sr-only">Arthropoden</span>
+        <span class="hotspot-tooltip" id="tooltip-arthropoden">
+          <strong>Arthropoden</strong>
+          Springschwänze, Milben und Asseln zerkleinern Falllaub und organisches Material und bereiten so die Nahrung für Bakterien und Pilze vor.
+        </span>
+      </button>
+
+      <button type="button" class="hero-hotspot" style="left:56%; top:36%;" data-organism="pilze" aria-describedby="tooltip-pilze">
+        <span class="hotspot-dot" aria-hidden="true"></span>
+        <span class="sr-only">Pilze</span>
+        <span class="hotspot-tooltip" id="tooltip-pilze">
+          <strong>Pilze</strong>
+          Mykorrhizapilze verbinden sich mit Pflanzenwurzeln und erweitern deren Reichweite um ein Vielfaches – Wasser und Nährstoffe im Austausch gegen Zucker.
+        </span>
+      </button>
+
+      <button type="button" class="hero-hotspot" style="left:53%; top:55%;" data-organism="bakterien" aria-describedby="tooltip-bakterien">
+        <span class="hotspot-dot" aria-hidden="true"></span>
+        <span class="sr-only">Bakterien</span>
+        <span class="hotspot-tooltip" id="tooltip-bakterien">
+          <strong>Bakterien</strong>
+          Die unsichtbaren Arbeiter:innen des Bodens: Sie zersetzen organisches Material, binden Stickstoff aus der Luft und bilden die Basis der Nahrungskette im Boden.
+        </span>
+      </button>
     </div>
-    <div class="scroll-hint" aria-hidden="true"><span></span></div>
+    <p class="hero-hint">Bewege die Maus über die Bodenlebewesen, um mehr zu erfahren.</p>
   </section>
 
   <!-- Section: Bodennahrungsnetz -->
@@ -194,6 +234,6 @@
   </div>
 </footer>
 
-<script src="script.js"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>

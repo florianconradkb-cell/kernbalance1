@@ -82,27 +82,21 @@
       'nav-boden': 'Bodennahrungsnetz',
       'nav-angebot': 'Angebot',
       'nav-projekte': 'Projekte',
-      'nav-ueberuns': 'Über uns',
-      'hero-h1': 'Lebendige Böden für eine kraftvolle Zukunft',
-      'hero-cta': 'Zum Bodennahrungsnetz'
+      'nav-ueberuns': 'Über uns'
     },
     fr: {
       'nav-home': 'Accueil',
       'nav-boden': 'Réseau trophique du sol',
       'nav-angebot': 'Offre',
       'nav-projekte': 'Projets',
-      'nav-ueberuns': 'À propos',
-      'hero-h1': 'Lebendige Böden für eine kraftvolle Zukunft',
-      'hero-cta': 'Zum Bodennahrungsnetz'
+      'nav-ueberuns': 'À propos'
     },
     en: {
       'nav-home': 'Home',
       'nav-boden': 'Soil Food Web',
       'nav-angebot': 'Services',
       'nav-projekte': 'Projects',
-      'nav-ueberuns': 'About Us',
-      'hero-h1': 'Lebendige Böden für eine kraftvolle Zukunft',
-      'hero-cta': 'Zum Bodennahrungsnetz'
+      'nav-ueberuns': 'About Us'
     }
   };
 
@@ -174,6 +168,28 @@
   }
 
   /* ------------------------------------------------------------------
+     5. Hero hotspots (tap-to-toggle for touch, hover works via CSS)
+     ------------------------------------------------------------------ */
+  function initHeroHotspots() {
+    var hotspots = document.querySelectorAll('.hero-hotspot');
+    if (!hotspots.length) return;
+
+    hotspots.forEach(function (hotspot) {
+      hotspot.addEventListener('click', function (e) {
+        e.preventDefault();
+        var wasOpen = hotspot.classList.contains('is-open');
+        hotspots.forEach(function (h) { h.classList.remove('is-open'); });
+        if (!wasOpen) hotspot.classList.add('is-open');
+      });
+    });
+
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('.hero-hotspot')) return;
+      hotspots.forEach(function (h) { h.classList.remove('is-open'); });
+    });
+  }
+
+  /* ------------------------------------------------------------------
      Init
      ------------------------------------------------------------------ */
   document.addEventListener('DOMContentLoaded', function () {
@@ -181,5 +197,6 @@
     initHamburger();
     initLanguageSwitcher();
     initRevealObserver();
+    initHeroHotspots();
   });
 })();
